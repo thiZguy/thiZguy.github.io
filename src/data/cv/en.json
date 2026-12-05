@@ -1,0 +1,172 @@
+{
+  "lang": "en",
+  "page_format": "a4",
+  "candidate": {
+    "name": "Santiago Montero F.",
+    "title": "Software Engineer",
+    "email": "santiagojmontero@outlook.com",
+    "linkedin": {
+      "url": "https://www.linkedin.com/in/santiago-montero1",
+      "display": "linkedin.com/in/santiago-montero1"
+    },
+    "github": {
+      "url": "https://github.com/thiZguy",
+      "display": "github.com/thiZguy"
+    },
+    "location": "Santiago, Chile. Remote",
+    "portfolio": {
+      "url": "https://thizguy.github.io/en/",
+      "display": "thizguy.github.io"
+    }
+  },
+  "sections": {
+    "summary": "Profile",
+    "experience": "Experience",
+    "projects": "Personal projects",
+    "education": "Education",
+    "certifications": "Certifications",
+    "skills": "Skills",
+    "interests": "Languages"
+  },
+  "summary": "I build custom systems and AI tools. I have more than 9 years of experience in mobile and web apps, mostly React Native for high-traffic financial products. I use Claude Code every day: I write down what needs to be built first, the agent works from that spec, and I review every change before it's merged. I've also led a small team, and I work directly with product, risk, security and operations.",
+  "projects": [
+    {
+      "name": "Assistant that answers with its source in view",
+      "url": "https://github.com/thiZguy/rag-banca",
+      "description": "Answers questions about 4 Chilean financial regulation documents and shows the article each answer came from. The code checks that every citation exists. If nothing backs an answer, it says so.",
+      "tech": "TypeScript, Node.js, Postgres with pgvector, Voyage AI, Gemini"
+    },
+    {
+      "name": "RutApp, an app for delivery drivers",
+      "url": "https://github.com/thiZguy/rutapp-kmp",
+      "description": "Demo with a simulated server. Records signed deliveries, works offline and uploads everything once the connection is back, with no duplicates. Real Microsoft sign-in on Android.",
+      "tech": "Kotlin Multiplatform, Compose Multiplatform, SQLDelight, Ktor, Microsoft Entra ID, Firebase"
+    }
+  ],
+  "experience": [
+    {
+      "company": "APIUX SPA (Client: Coopeuch)",
+      "role": "Senior Mobile Developer, React Native",
+      "period": "2023 - 2026",
+      "context": "New features for the mobile app of Coopeuch, a savings and credit cooperative.",
+      "bullets": [
+        "Bill payments: the full journey to pay multiple bills and services with Coopeuch products.",
+        "Cards module: a new section with card details, PIN change, credit limit increase and temporary block.",
+        "Apple Pay and Google Pay: the initial research, then the services to add a card to the phone.",
+        "QR payments: scan and pay from the app, with native capabilities integrated into React Native.",
+        "Credit card relief: a journey to consolidate and restructure credit card debt.",
+        "Fraud: integrated an anti-fraud SDK that detects bots and scripts trying to manipulate the app.",
+        "Presented about half of the team's demos to managers and heads of other areas, and took part in interviews of mobile developer candidates."
+      ]
+    },
+    {
+      "company": "Equifax Inc.",
+      "role": "Software Engineer II",
+      "location": "Remote, US-based team",
+      "period": "2021 - 2022",
+      "bullets": [
+        "Built and deployed micro-frontends with Angular 13+ and Webpack, using Jenkins for CI/CD.",
+        "Designed Java and Spring Boot tools that gather data from multiple sources to improve how records are identified and linked."
+      ]
+    },
+    {
+      "company": "Almacén Guru SPA",
+      "role": "Frontend Lead",
+      "location": "Santiago, Chile",
+      "period": "2020 - 2021",
+      "bullets": [
+        "Technical leadership of a small frontend team: mentoring, task definition and translation of business requirements into technical specifications.",
+        "Implemented CI/CD tooling (Bitrise, Drone) for production deployments of a React.js, Ionic and TypeScript mobile stack."
+      ]
+    },
+    {
+      "company": "Orbis Data SPA",
+      "role": "IT Consultant",
+      "location": "Santiago, Chile",
+      "period": "2019 - 2020",
+      "bullets": [
+        "LATAM Airlines: React and Apps Script platform that replaced the manual management of fleet itineraries.",
+        "LATAM Airlines: travel incentives panel with Python, BigQuery and Data Studio, and an Angular proof of concept that compares data from 2 flight platforms.",
+        "Entel: JSP system to process historical sales data and migrate it to new platforms."
+      ]
+    },
+    {
+      "company": "Estudio Capa Ocho C.A.",
+      "role": "Mobile Developer",
+      "period": "2018 - 2019",
+      "bullets": [
+        "Medical and legal consultation apps in React Native, with a Node.js backend and App Store releases."
+      ]
+    },
+    {
+      "company": "Fino Company C.A.",
+      "role": "Software Analyst III",
+      "period": "2016 - 2018",
+      "bullets": [
+        "Apps with AngularJS, Meteor and Firebase. Migrated the native Android stack to React Native; published APKs on the Play Store."
+      ]
+    },
+    {
+      "company": "Megagroup C.A.",
+      "role": "Jr. Software Analyst",
+      "period": "2016",
+      "bullets": [
+        "REST microservices in Java on Tomcat and GlassFish."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "AI and agents",
+      "items": "Claude Code, Model Context Protocol (MCP), spec-driven development (Kiro), task automation"
+    },
+    {
+      "category": "Mobile",
+      "items": "React Native (iOS and Android), native modules, Flutter, Ionic, Swift, native Android"
+    },
+    {
+      "category": "Web",
+      "items": "React, TypeScript, Redux, Angular 13+, micro-frontends, CSS and SASS"
+    },
+    {
+      "category": "Backend and data",
+      "items": "Node.js, Java and Spring Boot, Python, C#, SQL, Firebase, MongoDB, BigQuery"
+    },
+    {
+      "category": "Delivery and quality",
+      "items": "Jenkins, Bitrise, Drone, Gradle, Git, Jest, Dynatrace"
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Software Engineering",
+      "org": "Universidad Rafael Belloso Chacín, Maracaibo",
+      "year": "2014 - 2018"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Claude Code - The Practical Guide",
+      "org": "Udemy (Academind)",
+      "year": "2026"
+    },
+    {
+      "title": "Spec-Driven Development with Kiro and Introduction to Kiro Powers",
+      "org": "AWS Training & Certification",
+      "year": "2026"
+    },
+    {
+      "title": "Advanced React and Front-End Developer Capstone",
+      "org": "Meta / Coursera",
+      "year": "2026"
+    },
+    {
+      "title": "Lean Six Sigma Green Belt Professional",
+      "org": "CERTIPROF",
+      "year": "2019"
+    }
+  ],
+  "interests": [
+    "Spanish (native), English (B2, professional working proficiency)"
+  ]
+}

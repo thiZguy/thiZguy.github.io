@@ -1,0 +1,13 @@
+---
+import Caso from '../../components/Caso.astro';
+import { proyectos } from '../../lib/proyectos';
+
+export async function getStaticPaths() {
+  const lista = await proyectos('es');
+  return lista.map((proyecto, i) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto, siguiente: lista[(i + 1) % lista.length]! },
+  }));
+}
+---
+<Caso idioma="es" {...Astro.props} />

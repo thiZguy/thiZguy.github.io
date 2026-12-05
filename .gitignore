@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.log
+
+# Privado: rutas locales y contexto personal. El repo será público.
+/CLAUDE.md
+/docs/PLAN.md
+/scripts/generar-cv.mjs
+/.claude/
+/.superpowers/

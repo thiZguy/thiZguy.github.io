@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import Contacto from './Contacto.astro';
+import Firma from './Firma.astro';
+import { contacto, textos, type Idioma } from '../i18n/ui';
+import { enlaceCv } from '../lib/cv';
+import { proyectos } from '../lib/proyectos';
+import { rutaInicio, rutaProyecto } from '../lib/rutas';
+
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = textos(idioma);
+const cv = enlaceCv(idioma);
+const todos = await proyectos(idioma);
+const asistente = todos.find((p) => p.slug === 'asistente')!;
+const rutapp = todos.find((p) => p.slug === 'rutapp')!;
+const otros = todos.filter((p) => p.entrada.data.categoria === 'apps' && p !== rutapp);
+---
+
+<Base
+  idioma={idioma}
+  titulo={t.tituloSitio}
+  descripcion={t.descripcion}
+  versiones={{ es: rutaInicio('es'), en: rutaInicio('en') }}
+>
+  <section class="hoja celeste portada">
+    <div>
+      <h1>{t.titular}</h1>
+      <p class="bajada">{t.bajada}</p>
+      <div class="botones">
+        <a class="boton lleno" href={`mailto:${contacto.correo}`}>{t.escribeme}</a>
+        {cv && <a class="boton" href={cv} download>{t.descargarCv}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="hoja">
+    <h2>{t.ia}</h2>
+    <div class="doble">
+      <div class="texto">
+        <h3>{asistente.entrada.data.titulo}</h3>
+        <p>{asistente.entrada.data.resumen}</p>
+        <p>{t.otrosUsos}</p>
+        <p><a class="enlace" href={`${rutaProyecto(idioma, asistente.slug)}#demo`}>{t.verAsistente}</a></p>
+      </div>
+      <figure>
+        <figcaption>{t.documentos}</figcaption>
+        <ul class="pila">
+          {t.documentosLista.map((d) => <li><strong>{d.nombre}</strong><span>{d.tema}</span></li>)}
+        </ul>
+      </figure>
+    </div>
+    <div class="agentes">
+      <h3>{t.agentes}</h3>
+      <div class="texto">{t.agentesTexto.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="hoja rosado">
+    <h2>{t.apps}</h2>
+    <div class="doble">
+      <div class="texto">
+        <h3>{rutapp.entrada.data.titulo}</h3>
+        <p class="problema">{rutapp.entrada.data.problema}</p>
+        <p>{rutapp.entrada.data.hice}</p>
+        <p><a class="enlace" href={rutaProyecto(idioma, rutapp.slug)}>{t.verRutapp}</a></p>
+      </div>
+      <Firma idioma={idioma} />
+    </div>
+    <ul class="casos">
+      {otros.map(({ slug, entrada }) => (
+        <li>
+          <h3><a class="enlace" href={rutaProyecto(idioma, slug)}>{entrada.data.titulo}</a></h3>
+          <div>
+            <p class="problema">{entrada.data.problema}</p>
+            <p>{entrada.data.resumen}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="hoja">
+    <h2>{t.ayuda}</h2>
+    <ul class="ayuda">
+      {t.ayudaLista.map((a) => <li><h3>{a.titulo}</h3><p>{a.texto}</p></li>)}
+    </ul>
+  </section>
+
+  <Contacto idioma={idioma} />
+</Base>
+
+<style>
+  .portada { padding-top: clamp(2.5rem, 7vw, 6rem); }
+  h1 { max-width: 19ch; }
+  .bajada { max-width: 34ch; margin-top: 1.75rem; font-size: var(--medio); line-height: 1.35; }
+  .botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+  .doble { display: grid; gap: 2.5rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .texto { display: grid; gap: 1rem; align-content: start; max-width: 36rem; }
+  .problema { font-size: var(--medio); line-height: 1.3; font-weight: 550; color: var(--tinta); text-wrap: balance; }
+
+  figcaption { margin-bottom: 0.9rem; font-size: var(--chico); }
+  .pila li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding: 0.9rem 1.1rem 1.5rem;
+    border: 1.5px solid var(--tinta);
+    background: var(--original);
+    color: var(--tinta);
+  }
+  .pila li + li { margin-top: -0.6rem; }
+  .pila li:nth-child(1) { background: var(--celeste); margin-right: 1.5rem; }
+  .pila li:nth-child(2) { margin: -0.6rem 1rem 0 0.5rem; }
+  .pila li:nth-child(3) { background: var(--rosado); margin: -0.6rem 0.5rem 0 1rem; }
+  .pila li:nth-child(4) { margin-left: 1.5rem; padding-bottom: 0.9rem; }
+
+  .agentes { display: grid; gap: 1.25rem; margin-top: var(--aire); }
+
+  .casos { margin-top: var(--aire); display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); }
+  .casos li { position: relative; display: grid; gap: 0.6rem; }
+  .casos li > div { display: grid; gap: 0.5rem; max-width: 40rem; }
+  .casos h3 { font-size: var(--cuerpo); line-height: 1.4; }
+  .casos a::after { content: ''; position: absolute; inset: -0.75rem 0; }
+  .casos li:hover a { background: var(--tinta); color: #fff; }
+
+  .ayuda { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .ayuda p { margin-top: 0.4rem; max-width: 32rem; }
+
+  @media (min-width: 56rem) {
+    .doble { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .agentes, .casos li { grid-template-columns: 1fr 2fr; gap: 2rem; }
+    .casos h3 { padding-top: 0.3rem; }
+    .ayuda { grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+  }
+</style>

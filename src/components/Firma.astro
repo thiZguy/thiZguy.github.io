@@ -1,0 +1,211 @@
+---
+import { textos, type Idioma } from '../i18n/ui';
+const t = textos((Astro.props as { idioma: Idioma }).idioma).firma;
+---
+
+<firma-entrega class="guia" data-textos={JSON.stringify(t)}>
+  <h3>{t.titulo}</h3>
+  <div class="fila">
+    <p class="destino"><strong>{t.cliente}</strong><br />{t.direccion}</p>
+    <button type="button" class="senal" role="switch" aria-checked="true">
+      <span>{t.sinSenal}</span><span class="riel" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="pad">
+    <svg role="img" aria-label={t.pad}><path class="trazo" /></svg>
+    <p class="pista" aria-hidden="true">{t.firmaAqui}</p>
+  </div>
+
+  <p class="estado" role="status" data-estado="inicial">{t.estadoInicial}</p>
+
+  <div class="acciones">
+    <button type="button" class="boton lleno confirmar" disabled>{t.confirmar}</button>
+    <button type="button" class="texto ejemplo">{t.ejemplo}</button>
+    <button type="button" class="texto reiniciar" hidden>{t.reiniciar}</button>
+  </div>
+  <p class="aclaracion">{t.aclaracion}</p>
+</firma-entrega>
+
+<script>
+  type Estado = 'inicial' | 'lista' | 'pendiente' | 'subiendo' | 'sincronizada';
+
+  // Firma inventada, en proporción al recuadro (0 a 1).
+  const EJEMPLO = [
+    [0.2, 0.62], [0.26, 0.5], [0.33, 0.2], [0.36, 0.22], [0.33, 0.5], [0.31, 0.8], [0.35, 0.72], [0.4, 0.5],
+    [0.44, 0.46], [0.43, 0.64], [0.48, 0.5], [0.52, 0.46], [0.52, 0.64], [0.57, 0.56], [0.63, 0.5], [0.8, 0.44],
+  ];
+
+  class FirmaEntrega extends HTMLElement {
+    connectedCallback() {
+      const t = JSON.parse(this.dataset.textos!);
+      const $ = <T extends Element>(s: string) => this.querySelector<T>(s)!;
+      const svg = $<SVGSVGElement>('svg');
+      const trazo = $<SVGPathElement>('.trazo');
+      const pista = $<HTMLElement>('.pista');
+      const senal = $<HTMLButtonElement>('.senal');
+      const estadoEl = $<HTMLElement>('.estado');
+      const confirmar = $<HTMLButtonElement>('.confirmar');
+      const ejemplo = $<HTMLButtonElement>('.ejemplo');
+      const reiniciar = $<HTMLButtonElement>('.reiniciar');
+
+      let estado: Estado = 'inicial';
+      let sinSenal = true;
+      let d = '';
+      let dibujando = false;
+      let subida = 0;
+
+      const pasar = (nuevo: Estado, mensaje: string) => {
+        estado = nuevo;
+        estadoEl.dataset.estado = nuevo;
+        estadoEl.textContent = mensaje;
+        const firmando = nuevo === 'inicial' || nuevo === 'lista';
+        confirmar.disabled = nuevo !== 'lista';
+        confirmar.hidden = !firmando;
+        ejemplo.hidden = !firmando;
+        reiniciar.hidden = nuevo === 'inicial';
+        pista.hidden = nuevo !== 'inicial' || d !== '';
+        svg.style.touchAction = firmando ? 'none' : 'auto';
+      };
+
+      const subir = (mensaje: string) => {
+        pasar('subiendo', mensaje);
+        subida = window.setTimeout(() => pasar('sincronizada', t.estadoSincronizada), 1400);
+      };
+
+      const punto = (e: PointerEvent) => {
+        const r = svg.getBoundingClientRect();
+        return `${(e.clientX - r.left).toFixed(1)} ${(e.clientY - r.top).toFixed(1)}`;
+      };
+
+      svg.addEventListener('pointerdown', (e) => {
+        if (estado !== 'inicial' && estado !== 'lista') return;
+        svg.setPointerCapture(e.pointerId);
+        dibujando = true;
+        d += `M${punto(e)}`;
+        pista.hidden = true;
+      });
+      svg.addEventListener('pointermove', (e) => {
+        if (!dibujando) return;
+        d += `L${punto(e)}`;
+        trazo.setAttribute('d', d);
+      });
+      const soltar = () => {
+        if (!dibujando) return;
+        dibujando = false;
+        // Un toque sin trazo no cuenta como firma.
+        if (d.includes('L')) pasar('lista', t.estadoLista);
+        else { d = ''; pista.hidden = false; }
+      };
+      svg.addEventListener('pointerup', soltar);
+      svg.addEventListener('pointercancel', soltar);
+
+      ejemplo.addEventListener('click', () => {
+        const { width, height } = svg.getBoundingClientRect();
+        d = 'M' + EJEMPLO.map(([x, y]) => `${(x! * width).toFixed(1)} ${(y! * height).toFixed(1)}`).join('L');
+        trazo.setAttribute('d', d);
+        pasar('lista', t.estadoLista);
+        confirmar.focus();
+      });
+
+      confirmar.addEventListener('click', () => {
+        if (sinSenal) pasar('pendiente', t.estadoPendiente);
+        else subir(t.estadoSubiendoDirecto);
+        // El botón se esconde: el foco pasa a lo siguiente que se puede hacer.
+        (sinSenal ? senal : reiniciar).focus();
+      });
+
+      senal.addEventListener('click', () => {
+        sinSenal = !sinSenal;
+        senal.setAttribute('aria-checked', String(sinSenal));
+        if (!sinSenal && estado === 'pendiente') subir(t.estadoSubiendo);
+        else if (sinSenal && estado === 'subiendo') {
+          clearTimeout(subida);
+          pasar('pendiente', t.estadoPendiente);
+        }
+      });
+
+      reiniciar.addEventListener('click', () => {
+        clearTimeout(subida);
+        d = '';
+        trazo.removeAttribute('d');
+        sinSenal = true;
+        senal.setAttribute('aria-checked', 'true');
+        pasar('inicial', t.estadoInicial);
+        ejemplo.focus();
+      });
+
+      pasar('inicial', t.estadoInicial);
+    }
+  }
+  customElements.define('firma-entrega', FirmaEntrega);
+</script>
+
+<style>
+  .guia {
+    display: block;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: var(--original);
+    /* Las copias que quedan debajo del original. */
+    box-shadow: 8px 8px 0 var(--celeste), 8px 8px 0 1.5px var(--tinta);
+    border: 1.5px solid var(--tinta);
+  }
+  .fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
+  .destino { line-height: 1.35; }
+  .senal {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .riel {
+    position: relative;
+    width: 3.1rem;
+    height: 1.75rem;
+    border: 2px solid var(--tinta);
+    border-radius: 1rem;
+    transition: background-color 0.15s;
+  }
+  .riel::after {
+    content: '';
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--tinta);
+    transition: transform 0.15s;
+  }
+  .senal[aria-checked='true'] .riel { background: var(--destacador); }
+  .senal[aria-checked='true'] .riel::after { transform: translateX(1.35rem); }
+
+  .pad { position: relative; margin-top: 1rem; background: #eef4fc; border-bottom: 2px solid var(--tinta); }
+  svg { display: block; width: 100%; height: 10rem; cursor: crosshair; }
+  .trazo { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .pista { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; pointer-events: none; }
+  .pista[hidden] { display: none; }
+
+  .estado { margin-top: 1rem; min-height: 3.1em; font-weight: 600; color: var(--tinta); }
+  .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; min-height: 3.25rem; }
+  .texto {
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .texto:hover { background: var(--destacador); }
+  button[hidden] { display: none; }
+  .aclaracion { margin-top: 1rem; font-size: var(--chico); }
+</style>

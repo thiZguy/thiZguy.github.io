@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { textos, type Idioma } from '../i18n/ui';
+import { ruta, rutaInicio } from '../lib/rutas';
+
+interface Props {
+  idioma: Idioma;
+  titulo: string;
+  descripcion: string;
+  /** La misma página en cada idioma. */
+  versiones: Record<Idioma, string>;
+  fondo?: 'celeste' | 'rosado';
+}
+
+const { idioma, titulo, descripcion, versiones, fondo = 'celeste' } = Astro.props;
+const t = textos(idioma);
+const absoluta = (camino: string) => new URL(camino, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content={fondo === 'celeste' ? '#c8dcf5' : '#fad0df'} />
+    <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
+    <link rel="canonical" href={absoluta(versiones[idioma])} />
+    <link rel="alternate" hreflang="es" href={absoluta(versiones.es)} />
+    <link rel="alternate" hreflang="en" href={absoluta(versiones.en)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={absoluta(versiones[idioma])} />
+    <meta property="og:site_name" content="Santiago Montero" />
+    <meta property="og:locale" content={idioma === 'es' ? 'es_CL' : 'en_US'} />
+    <meta property="og:image" content={absoluta(ruta(`/og-${idioma}.png`))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Santiago Montero. ${t.titular}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">{t.saltar}</a>
+    <header class={fondo}>
+      <a class="nombre" href={rutaInicio(idioma)}>Santiago Montero</a>
+      <nav aria-label={t.idiomas}>
+        <a href={versiones.es} lang="es" hreflang="es" aria-label="Español" aria-current={idioma === 'es' ? 'true' : undefined}>ES</a>
+        <a href={versiones.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+  </body>
+</html>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem max(var(--margen), (100% - 76rem) / 2);
+  }
+  .nombre { font-weight: 680; font-stretch: 112%; text-decoration: none; padding-block: 0.5rem; }
+  nav { display: flex; gap: 0.25rem; }
+  nav a {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+    font-size: var(--chico);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+  }
+  nav a:hover { background: var(--destacador); }
+  nav a[aria-current] { background: var(--tinta); color: #fff; }
+</style>

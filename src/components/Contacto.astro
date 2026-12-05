@@ -1,0 +1,39 @@
+---
+import { contacto, textos, type Idioma } from '../i18n/ui';
+const t = textos((Astro.props as { idioma: Idioma }).idioma);
+---
+
+<section class="hoja contacto" id="contacto">
+  <div>
+    <h2>{t.hablemos}</h2>
+    <p>{t.hablemosTexto}</p>
+    <a class="correo" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+    <ul class="redes">
+      <li><a href={contacto.linkedin}>LinkedIn</a></li>
+      <li><a href={contacto.github}>GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contacto { background: var(--tinta); color: #fff; }
+  h2, a { color: #fff; }
+  p { margin-top: 0.75rem; }
+  .correo {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.15em 0.3em;
+    margin-left: -0.3em;
+    /* 29 caracteres: tiene que caber en 320 px. */
+    font-size: clamp(1.02rem, 4.7vw, 2.8rem);
+    font-weight: 650;
+    font-stretch: 105%;
+    letter-spacing: -0.02em;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.2em;
+  }
+  .redes { display: flex; gap: 2rem; margin-top: 1.5rem; }
+  .redes a { display: inline-block; padding-block: 0.6rem; text-underline-offset: 0.2em; }
+  a:hover { background: var(--destacador); color: var(--tinta-oscura); }
+  a:focus-visible { outline-color: #fff; }
+</style>

@@ -1,0 +1,148 @@
+---
+import { render } from 'astro:content';
+import { respuestasEn } from '../lib/asistente';
+import datos from '../data/asistente.json';
+import Asistente, { type Respuesta } from './Asistente';
+import Base from '../layouts/Base.astro';
+import Contacto from './Contacto.astro';
+import Firma from './Firma.astro';
+import { textos, type Idioma } from '../i18n/ui';
+import type { Proyecto } from '../lib/proyectos';
+import { ruta, rutaInicio, rutaProyecto } from '../lib/rutas';
+
+interface Props { idioma: Idioma; proyecto: Proyecto; siguiente: Proyecto }
+const { idioma, proyecto, siguiente } = Astro.props;
+const t = textos(idioma);
+const { slug, entrada } = proyecto;
+const p = entrada.data;
+const { Content } = await render(entrada);
+const respuestas: Respuesta[] = slug !== 'asistente' ? [] : idioma === 'en' ? respuestasEn() : datos.respuestas;
+const fecha = datos.fecha && new Intl.DateTimeFormat(idioma, { dateStyle: 'long', timeZone: 'America/Santiago' }).format(new Date(datos.fecha));
+const fondo = p.categoria === 'ia' ? 'celeste' : 'rosado';
+---
+
+<Base
+  idioma={idioma}
+  titulo={`${p.titulo}, ${t.por} Santiago Montero`}
+  descripcion={p.resumen}
+  versiones={{ es: rutaProyecto('es', slug), en: rutaProyecto('en', slug) }}
+  fondo={fondo}
+>
+  <article>
+    <div class:list={['hoja', 'cabecera', fondo]}>
+      <div>
+        <a class="volver" href={rutaInicio(idioma)}>{t.volver}</a>
+        <h1 class:list={{ largo: p.titulo.length > 20 }}>{p.titulo}</h1>
+        <p class="resumen">{p.resumen}</p>
+        <p class="contexto">{p.contexto}</p>
+      </div>
+    </div>
+
+    <div class="hoja partes">
+      <section class="parte">
+        <h2>{t.problema}</h2>
+        <p class="problema">{p.problema}</p>
+      </section>
+      <section class="parte">
+        <h2>{t.hice}</h2>
+        <p>{p.hice}</p>
+      </section>
+      {slug === 'rutapp' && <div class="parte"><div class="demo"><Firma idioma={idioma} /></div></div>}
+      {respuestas.length > 0 && (
+        <section class="parte" id="demo">
+          <h2>{t.pruebalo}</h2>
+          <div class="prosa ancha">
+            <p>{t.respuestasGuardadas.replace('{fecha}', fecha)}</p>
+            <Asistente client:load respuestas={respuestas} t={t.asistente} />
+          </div>
+        </section>
+      )}
+      {p.video && (
+        <section class="parte">
+          <h2>{t.video}</h2>
+          <figure>
+            <video controls muted playsinline preload="metadata" width="540" height="1200"
+              poster={ruta(`/media/${slug}.jpg`)} src={ruta(`/media/${slug}.mp4`)} aria-label={p.video}></video>
+            <figcaption>{p.video}</figcaption>
+          </figure>
+        </section>
+      )}
+      {p.imagenes.length > 0 && (
+        <section class="parte">
+          <h2>{t.imagenes}</h2>
+          <ul class="pantallas">
+            {p.imagenes.map((i) => (
+              <li>
+                <img src={ruta(`/media/${slug}/${i.archivo}`)} width={i.ancho} height={i.alto} alt={i.alt} loading="lazy" decoding="async" />
+                <p>{i.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section class="parte">
+        <h2>{t.como}</h2>
+        <div class="prosa"><Content /></div>
+      </section>
+      <section class="parte">
+        <h2>{t.tecnologias}</h2>
+        <div class="prosa">
+          <p>{p.tecnologias.join(', ')}.</p>
+          {p.enlaces.map((e) => <p><a class="enlace" href={e.url}>{e.texto}</a></p>)}
+        </div>
+      </section>
+      {p.nota && (
+        <section class="parte">
+          <h2>{t.nota}</h2>
+          <p>{p.nota}</p>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <nav class:list={['hoja', 'siguiente', siguiente.entrada.data.categoria === 'ia' ? 'celeste' : 'rosado']}>
+    <div>
+      <p>{t.siguiente}</p>
+      <a class="enlace" href={rutaProyecto(idioma, siguiente.slug)}>{siguiente.entrada.data.titulo}</a>
+    </div>
+  </nav>
+  <Contacto idioma={idioma} />
+</Base>
+
+<style>
+  .cabecera { padding-top: 1rem; }
+  .volver { display: inline-block; padding-block: 0.6rem; text-underline-offset: 0.2em; }
+  .volver:hover { background: var(--destacador); }
+  h1 { margin-top: clamp(1.5rem, 4vw, 3rem); }
+  h1.largo { font-size: clamp(2.2rem, 1.2rem + 4.2vw, 4.4rem); max-width: 18ch; }
+  .resumen { max-width: 36ch; margin-top: 1.5rem; font-size: var(--medio); line-height: 1.35; }
+  .contexto { margin-top: 1.25rem; }
+
+  .partes { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
+  .partes > * { width: 100%; }
+  .parte { display: grid; gap: 0.75rem; }
+  h2 { font-size: var(--medio); }
+  .parte > p, .prosa { max-width: 40rem; }
+  .problema { font-size: var(--grande); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; color: var(--tinta); text-wrap: balance; }
+  .parte > .problema { max-width: 48rem; }
+  .demo { max-width: 34rem; padding-right: 8px; }
+  .prosa { display: grid; gap: 1rem; }
+  figure { display: grid; gap: 1rem; max-width: 40rem; }
+  video { width: min(100%, 18rem); height: auto; border: 1px solid var(--tinta); }
+  @media (min-width: 40rem) { figure { grid-template-columns: 18rem 1fr; gap: 2rem; align-items: end; } }
+  .pantallas { display: grid; gap: 2rem; }
+  .pantallas li { display: grid; gap: 0.75rem; align-content: start; max-width: 16rem; }
+  .pantallas img { width: 100%; height: auto; border: 1px solid var(--tinta); border-radius: 1.75rem; }
+  @media (min-width: 40rem) { .pantallas { grid-template-columns: repeat(3, minmax(0, 16rem)); } }
+  .ancha { max-width: 48rem; gap: 2rem; }
+  .prosa > :global(ul) { display: grid; gap: 0.75rem; padding-left: 1.2rem; }
+  .prosa :global(li::marker) { color: var(--tinta); }
+
+  .siguiente { padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .siguiente a { display: inline; margin-top: 0.4rem; font-size: var(--grande); line-height: 1.2; font-stretch: 112%; }
+
+  @media (min-width: 56rem) {
+    .parte { grid-template-columns: 1fr 3fr; gap: 2rem; }
+    .parte > .demo { grid-column: 2; }
+  }
+</style>
