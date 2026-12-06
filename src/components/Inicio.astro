@@ -15,7 +15,7 @@ const t = textos(idioma);
 const cv = enlaceCv(idioma);
 const persona = idioma === 'es' ? cvEs : cvEn;
 const todos = await proyectos(idioma);
-const asistente = todos.find((p) => p.slug === 'asistente')!;
+const asistente = todos.find((p) => p.slug === 'rag-bancario')!;
 const rutapp = todos.find((p) => p.slug === 'rutapp')!;
 const otros = todos.filter((p) => p.entrada.data.categoria === 'apps' && p !== rutapp);
 

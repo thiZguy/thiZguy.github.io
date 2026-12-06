@@ -16,7 +16,7 @@ const t = textos(idioma);
 const { slug, entrada } = proyecto;
 const p = entrada.data;
 const { Content } = await render(entrada);
-const respuestas: Respuesta[] = slug !== 'asistente' ? [] : idioma === 'en' ? respuestasEn() : datos.respuestas;
+const respuestas: Respuesta[] = slug !== 'rag-bancario' ? [] : idioma === 'en' ? respuestasEn() : datos.respuestas;
 const fecha = datos.fecha && new Intl.DateTimeFormat(idioma, { dateStyle: 'long', timeZone: 'America/Santiago' }).format(new Date(datos.fecha));
 const fondo = p.categoria === 'ia' ? 'oliva' : 'gris';
 const conFirma = slug === 'rutapp';
