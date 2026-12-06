@@ -18,7 +18,8 @@ const p = entrada.data;
 const { Content } = await render(entrada);
 const respuestas: Respuesta[] = slug !== 'asistente' ? [] : idioma === 'en' ? respuestasEn() : datos.respuestas;
 const fecha = datos.fecha && new Intl.DateTimeFormat(idioma, { dateStyle: 'long', timeZone: 'America/Santiago' }).format(new Date(datos.fecha));
-const fondo = p.categoria === 'ia' ? 'celeste' : 'rosado';
+const fondo = p.categoria === 'ia' ? 'oliva' : 'gris';
+const conFirma = slug === 'rutapp';
 ---
 
 <Base
@@ -31,118 +32,146 @@ const fondo = p.categoria === 'ia' ? 'celeste' : 'rosado';
   <article>
     <div class:list={['hoja', 'cabecera', fondo]}>
       <div>
-        <a class="volver" href={rutaInicio(idioma)}>{t.volver}</a>
+        <a class="volver" href={rutaInicio(idioma)}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
+          {t.volver}
+        </a>
         <h1 class:list={{ largo: p.titulo.length > 20 }}>{p.titulo}</h1>
         <p class="resumen">{p.resumen}</p>
-        <p class="contexto">{p.contexto}</p>
+        <p class="dato contexto">{p.contexto}</p>
       </div>
     </div>
 
+    <div class="hoja">
+      <div class="par">
+        <section>
+          <h2>{t.problema}</h2>
+          <p class="entrada">{p.problema}</p>
+        </section>
+        <section>
+          <h2>{t.hice}</h2>
+          <p>{p.hice}</p>
+        </section>
+      </div>
+    </div>
+
+    {(conFirma || p.video) && (
+      <div class="hoja oliva banda">
+        <div>
+          {conFirma && <div class="demo"><Firma idioma={idioma} /></div>}
+          {p.video && (
+            <section class="video">
+              <h2>{t.video}</h2>
+              <figure>
+                <div class="telefono">
+                  <video controls muted playsinline preload="metadata" width="540" height="1200"
+                    poster={ruta(`/media/${slug}.jpg`)} src={ruta(`/media/${slug}.mp4`)} aria-label={p.video}></video>
+                </div>
+                <figcaption>{p.video}</figcaption>
+              </figure>
+            </section>
+          )}
+        </div>
+      </div>
+    )}
+
     <div class="hoja partes">
-      <section class="parte">
-        <h2>{t.problema}</h2>
-        <p class="problema">{p.problema}</p>
-      </section>
-      <section class="parte">
-        <h2>{t.hice}</h2>
-        <p>{p.hice}</p>
-      </section>
-      {slug === 'rutapp' && <div class="parte"><div class="demo"><Firma idioma={idioma} /></div></div>}
-      {respuestas.length > 0 && (
-        <section class="parte" id="demo">
-          <h2>{t.pruebalo}</h2>
-          <div class="prosa ancha">
-            <p>{t.respuestasGuardadas.replace('{fecha}', fecha)}</p>
-            <Asistente client:load respuestas={respuestas} t={t.asistente} />
+      <div>
+        {respuestas.length > 0 && (
+          <section class="parte" id="demo">
+            <h2>{t.pruebalo}</h2>
+            <div class="prosa ancha">
+              <p>{t.respuestasGuardadas.replace('{fecha}', fecha)}</p>
+              <Asistente client:load respuestas={respuestas} t={t.asistente} />
+            </div>
+          </section>
+        )}
+        {p.imagenes.length > 0 && (
+          <section class="parte">
+            <h2>{t.imagenes}</h2>
+            <ul class="pantallas">
+              {p.imagenes.map((i) => (
+                <li>
+                  <img src={ruta(`/media/${slug}/${i.archivo}`)} width={i.ancho} height={i.alto} alt={i.alt} loading="lazy" decoding="async" />
+                  <p>{i.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <section class="parte">
+          <h2>{t.como}</h2>
+          <div class="prosa"><Content /></div>
+        </section>
+        <section class="parte con-raya">
+          <h2>{t.tecnologias}</h2>
+          <div class="prosa">
+            <ul class="tecnologias">{p.tecnologias.map((x) => <li>{x}</li>)}</ul>
+            {p.enlaces.map((e) => <p><a class="enlace" href={e.url}>{e.texto}</a></p>)}
           </div>
         </section>
-      )}
-      {p.video && (
-        <section class="parte">
-          <h2>{t.video}</h2>
-          <figure>
-            <video controls muted playsinline preload="metadata" width="540" height="1200"
-              poster={ruta(`/media/${slug}.jpg`)} src={ruta(`/media/${slug}.mp4`)} aria-label={p.video}></video>
-            <figcaption>{p.video}</figcaption>
-          </figure>
-        </section>
-      )}
-      {p.imagenes.length > 0 && (
-        <section class="parte">
-          <h2>{t.imagenes}</h2>
-          <ul class="pantallas">
-            {p.imagenes.map((i) => (
-              <li>
-                <img src={ruta(`/media/${slug}/${i.archivo}`)} width={i.ancho} height={i.alto} alt={i.alt} loading="lazy" decoding="async" />
-                <p>{i.texto}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <section class="parte">
-        <h2>{t.como}</h2>
-        <div class="prosa"><Content /></div>
-      </section>
-      <section class="parte">
-        <h2>{t.tecnologias}</h2>
-        <div class="prosa">
-          <p>{p.tecnologias.join(', ')}.</p>
-          {p.enlaces.map((e) => <p><a class="enlace" href={e.url}>{e.texto}</a></p>)}
-        </div>
-      </section>
-      {p.nota && (
-        <section class="parte">
-          <h2>{t.nota}</h2>
-          <p>{p.nota}</p>
-        </section>
-      )}
+        {p.nota && (
+          <section class="parte con-raya">
+            <h2>{t.nota}</h2>
+            <div class="prosa"><p>{p.nota}</p></div>
+          </section>
+        )}
+      </div>
     </div>
   </article>
 
-  <nav class:list={['hoja', 'siguiente', siguiente.entrada.data.categoria === 'ia' ? 'celeste' : 'rosado']}>
+  <nav class:list={['hoja', 'siguiente', fondo]} aria-label={t.siguiente}>
     <div>
-      <p>{t.siguiente}</p>
-      <a class="enlace" href={rutaProyecto(idioma, siguiente.slug)}>{siguiente.entrada.data.titulo}</a>
+      <a class="enlace" href={rutaProyecto(idioma, siguiente.slug)}>
+        {t.siguiente}: {siguiente.entrada.data.titulo}
+        <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+      </a>
     </div>
   </nav>
   <Contacto idioma={idioma} />
 </Base>
 
 <style>
-  .cabecera { padding-top: 1rem; }
-  .volver { display: inline-block; padding-block: 0.6rem; text-underline-offset: 0.2em; }
+  .cabecera { padding-top: clamp(2rem, 5vw, 3.5rem); padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
+  .volver { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-family: var(--titulos); font-size: 1rem; font-weight: 600; text-underline-offset: 0.2em; transition: background-color 0.18s var(--salida); }
   .volver:hover { background: var(--destacador); }
-  h1 { margin-top: clamp(1.5rem, 4vw, 3rem); }
-  h1.largo { font-size: clamp(2.2rem, 1.2rem + 4.2vw, 4.4rem); max-width: 18ch; }
-  .resumen { max-width: 36ch; margin-top: 1.5rem; font-size: var(--medio); line-height: 1.35; }
-  .contexto { margin-top: 1.25rem; }
+  h1 { margin-top: 1.5rem; font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem); line-height: 1; }
+  h1.largo { font-size: clamp(2.2rem, 1.2rem + 4.2vw, 4.25rem); max-width: 18ch; }
+  .resumen { max-width: 32ch; margin-top: 1.25rem; font-size: var(--entrada); line-height: 1.4; }
+  .contexto { margin-top: 1rem; font-size: var(--chico); }
 
-  .partes { display: grid; gap: clamp(2.5rem, 6vw, 4.5rem); }
-  .partes > * { width: 100%; }
-  .parte { display: grid; gap: 0.75rem; }
-  h2 { font-size: var(--medio); }
-  .parte > p, .prosa { max-width: 40rem; }
-  .problema { font-size: var(--grande); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; color: var(--tinta); text-wrap: balance; }
-  .parte > .problema { max-width: 48rem; }
-  .demo { max-width: 34rem; padding-right: 8px; }
-  .prosa { display: grid; gap: 1rem; }
-  figure { display: grid; gap: 1rem; max-width: 40rem; }
-  video { width: min(100%, 18rem); height: auto; border: 1px solid var(--tinta); }
-  @media (min-width: 40rem) { figure { grid-template-columns: 18rem 1fr; gap: 2rem; align-items: end; } }
-  .pantallas { display: grid; gap: 2rem; }
-  .pantallas li { display: grid; gap: 0.75rem; align-content: start; max-width: 16rem; }
-  .pantallas img { width: 100%; height: auto; border: 1px solid var(--tinta); border-radius: 1.75rem; }
-  @media (min-width: 40rem) { .pantallas { grid-template-columns: repeat(3, minmax(0, 16rem)); } }
+  h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); font-stretch: 112%; line-height: 1.15; }
+
+  .par { display: flex; flex-wrap: wrap; gap: 3rem clamp(2.5rem, 6vw, 6rem); }
+  .par section { flex: 1 1 26rem; min-width: 0; display: grid; gap: 0.875rem; align-content: start; }
+  .par .entrada { max-width: 30ch; }
+  .par p:not(.entrada) { max-width: 38rem; }
+
+  .banda > div { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4rem clamp(2.5rem, 6vw, 6rem); }
+  .demo { flex: 1 1 28.75rem; min-width: 0; max-width: 36rem; }
+  .video { flex: 0 1 21.25rem; min-width: 0; margin-inline: auto; }
+  .video h2 { font-size: 1.5rem; }
+  .video figure { display: grid; gap: 0.875rem; margin-top: 1.125rem; }
+  .telefono { width: 100%; max-width: 18.75rem; padding: 10px; background: var(--tinta-oscura); border-radius: 34px; }
+  video { display: block; width: 100%; height: auto; border-radius: 25px; }
+  .video figcaption { max-width: 32ch; font-size: 1rem; line-height: 1.5; }
+
+  .partes > div { display: grid; gap: clamp(3rem, 6vw, 4.5rem); }
+  .parte { display: flex; flex-wrap: wrap; gap: 0.875rem clamp(2rem, 5vw, 5rem); }
+  .parte > h2 { flex: 1 1 16.25rem; }
+  .parte > :not(h2) { flex: 2 1 32.5rem; min-width: 0; max-width: 40rem; }
+  .con-raya { padding-top: 2rem; border-top: 1.5px solid var(--tinta); }
+  .prosa { display: grid; gap: 1.125rem; align-content: start; }
   .ancha { max-width: 48rem; gap: 2rem; }
   .prosa > :global(ul) { display: grid; gap: 0.75rem; padding-left: 1.2rem; }
   .prosa :global(li::marker) { color: var(--tinta); }
+  .prosa > .tecnologias { display: flex; flex-wrap: wrap; gap: 0.625rem; padding: 0; list-style: none; }
+  .tecnologias li { padding: 0.375rem 0.75rem; border: 1.5px solid var(--tinta); border-radius: 4px; font-family: var(--mono); font-size: var(--chico); color: var(--tinta); }
 
-  .siguiente { padding-block: clamp(2.5rem, 5vw, 4rem); }
-  .siguiente a { display: inline; margin-top: 0.4rem; font-size: var(--grande); line-height: 1.2; font-stretch: 112%; }
+  .pantallas { display: flex; flex-wrap: wrap; gap: 2rem; }
+  .pantallas li { flex: 0 1 14rem; display: grid; gap: 0.75rem; align-content: start; }
+  .pantallas img { width: 100%; height: auto; border: 1.5px solid var(--tinta); border-radius: 1.75rem; }
 
-  @media (min-width: 56rem) {
-    .parte { grid-template-columns: 1fr 3fr; gap: 2rem; }
-    .parte > .demo { grid-column: 2; }
-  }
+  .siguiente { padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+  .siguiente a { display: inline-flex; align-items: center; gap: 0.875rem; font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); font-stretch: 112%; font-weight: 700; line-height: 1.2; }
 </style>

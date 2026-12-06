@@ -144,12 +144,12 @@ const t = textos((Astro.props as { idioma: Idioma }).idioma).firma;
 <style>
   .guia {
     display: block;
-    padding: clamp(1.25rem, 4vw, 2rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
     background: var(--original);
-    /* Las copias que quedan debajo del original. */
-    box-shadow: 8px 8px 0 var(--celeste), 8px 8px 0 1.5px var(--tinta);
     border: 1.5px solid var(--tinta);
+    border-radius: 6px;
   }
+  h3 { font-size: 1.5rem; }
   .fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1rem; }
   .destino { line-height: 1.35; }
   .senal {
@@ -172,7 +172,7 @@ const t = textos((Astro.props as { idioma: Idioma }).idioma).firma;
     height: 1.75rem;
     border: 2px solid var(--tinta);
     border-radius: 1rem;
-    transition: background-color 0.15s;
+    transition: background-color 0.2s var(--salida);
   }
   .riel::after {
     content: '';
@@ -181,18 +181,18 @@ const t = textos((Astro.props as { idioma: Idioma }).idioma).firma;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--tinta);
-    transition: transform 0.15s;
+    transition: transform 0.2s var(--salida);
   }
   .senal[aria-checked='true'] .riel { background: var(--destacador); }
   .senal[aria-checked='true'] .riel::after { transform: translateX(1.35rem); }
 
-  .pad { position: relative; margin-top: 1rem; background: #eef4fc; border-bottom: 2px solid var(--tinta); }
+  .pad { position: relative; margin-top: 1rem; background: var(--pad); border-bottom: 2px solid var(--tinta); }
   svg { display: block; width: 100%; height: 10rem; cursor: crosshair; }
   .trazo { fill: none; stroke: var(--tinta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .pista { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; pointer-events: none; }
+  .pista { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center; color: var(--apagado); pointer-events: none; }
   .pista[hidden] { display: none; }
 
-  .estado { margin-top: 1rem; min-height: 3.1em; font-weight: 600; color: var(--tinta); }
+  .estado { margin-top: 1rem; min-height: 3.1em; font-family: var(--titulos); font-weight: 600; color: var(--tinta); }
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; min-height: 3.25rem; }
   .texto {
     min-height: 2.75rem;
@@ -207,5 +207,5 @@ const t = textos((Astro.props as { idioma: Idioma }).idioma).firma;
   }
   .texto:hover { background: var(--destacador); }
   button[hidden] { display: none; }
-  .aclaracion { margin-top: 1rem; font-size: var(--chico); }
+  .aclaracion { margin-top: 1rem; font-size: var(--chico); color: var(--apagado); }
 </style>

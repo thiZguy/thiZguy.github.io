@@ -12,6 +12,18 @@ const es = {
     'Desarrollo sistemas a medida y herramientas con IA. Más de 9 años en apps móviles y web.',
   saltar: 'Saltar al contenido',
   idiomas: 'Idioma',
+  principal: 'Principal',
+  proyectos: 'Proyectos',
+  contacto: 'Contacto',
+
+  ficha: {
+    titulo: 'Ficha',
+    nombre: 'Nombre',
+    rol: 'Rol',
+    base: 'Base',
+    idiomas: 'Idiomas',
+    correo: 'Correo',
+  },
 
   titular: 'Desarrollo sistemas a medida y herramientas con IA.',
   bajada: 'Más de 9 años en apps móviles y web.',
@@ -28,6 +40,12 @@ const es = {
     { nombre: 'Decreto 41', tema: 'Sello SERNAC' },
   ],
   otrosUsos: 'La misma idea sirve para contratos, manuales o políticas de una empresa.',
+  muestra: {
+    etiqueta: 'Ejemplo de respuesta del asistente',
+    pregunta: 'Pregunta',
+    respuesta: 'Respuesta',
+    nota: 'Respuesta real del asistente, guardada el {fecha}. Es una demostración y no reemplaza la asesoría legal.',
+  },
   agentes: 'Cómo trabajo con agentes de IA',
   agentesTexto: [
     'Uso Claude Code todos los días. Primero escribo qué hay que construir y cómo tiene que funcionar, y el agente trabaja sobre esa especificación.',
@@ -36,6 +54,8 @@ const es = {
 
   apps: 'Sistemas y apps a medida',
   verRutapp: 'Ver el caso de RutApp',
+  rutappAlt: 'RutApp sin señal: la entrega a Farmacia Central queda firmada y pendiente de subir.',
+  rutappPie: 'Demo con un servidor simulado. Sin señal, la entrega queda pendiente.',
 
   ayuda: 'En qué te puedo ayudar',
   ayudaLista: [
@@ -101,6 +121,18 @@ const en: Textos = {
     'I build custom systems and AI tools. More than 9 years in mobile and web apps.',
   saltar: 'Skip to content',
   idiomas: 'Language',
+  principal: 'Main',
+  proyectos: 'Projects',
+  contacto: 'Contact',
+
+  ficha: {
+    titulo: 'Details',
+    nombre: 'Name',
+    rol: 'Role',
+    base: 'Based in',
+    idiomas: 'Languages',
+    correo: 'Email',
+  },
 
   titular: 'I build custom systems and AI tools.',
   bajada: 'More than 9 years in mobile and web apps.',
@@ -117,6 +149,12 @@ const en: Textos = {
     { nombre: 'Decreto 41', tema: 'SERNAC consumer seal' },
   ],
   otrosUsos: "The same idea works for a company's contracts, manuals or policies.",
+  muestra: {
+    etiqueta: 'Sample answer from the assistant',
+    pregunta: 'Question',
+    respuesta: 'Answer',
+    nota: "A real answer from the assistant, saved on {fecha}. It's a demo and doesn't replace legal advice.",
+  },
   agentes: 'How I work with AI agents',
   agentesTexto: [
     'I use Claude Code every day. First I write down what needs to be built and how it has to work, and the agent works from that spec.',
@@ -125,6 +163,8 @@ const en: Textos = {
 
   apps: 'Custom systems and apps',
   verRutapp: 'See the RutApp case',
+  rutappAlt: 'RutApp with no signal: the delivery to Farmacia Central is signed and waiting to upload.',
+  rutappPie: 'A demo with a simulated server. With no signal, the delivery waits to upload.',
 
   ayuda: 'How I can help you',
   ayudaLista: [

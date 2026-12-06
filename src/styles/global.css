@@ -1,21 +1,33 @@
-/* Papel autocopiativo: original blanco, copia celeste, copia rosada. Tinta de lápiz pasta.
-   El destacador marca solo lo que se puede tocar. */
+/* Papel autocopiativo: original blanco, copias oliva y gris. Tinta azul marino.
+   El destacador naranjo marca solo lo que se puede tocar. */
 :root {
   --original: #ffffff;
-  --celeste: #c8dcf5;
-  --rosado: #fad0df;
-  --tinta: #1c2b8f;
-  --tinta-oscura: #131c5c;
-  --destacador: #ff8fc2;
+  --oliva: #d6d9b8;
+  --gris: #d5dadf;
+  --hoja-media: #ebedde;
+  --pad: #f3f4ec;
+  --tinta: #14213d;
+  --tinta-oscura: #0c1528;
+  --apagado: #414b63;
+  --linea: #a3aab8;
+  --linea-oscura: #4e5b80;
+  --destacador: #ff8a3d;
 
-  --titular: clamp(2.6rem, 1.2rem + 6.2vw, 6rem);
-  --grande: clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem);
-  --medio: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --titulos: 'Archivo Variable', system-ui, sans-serif;
+  --texto: 'Source Serif 4 Variable', Georgia, serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --titular: clamp(2.5rem, 1.5rem + 3.4vw, 4.25rem);
+  --grande: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+  --medio: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  --entrada: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
   --cuerpo: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
   --chico: 0.9375rem;
+  --dato: 0.875rem;
 
   --margen: clamp(1.25rem, 5vw, 4rem);
-  --aire: clamp(3.5rem, 8vw, 7rem);
+  --aire: clamp(4rem, 8vw, 7rem);
+  --salida: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,9 +38,9 @@ body {
   margin: 0;
   background: var(--original);
   color: var(--tinta-oscura);
-  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-family: var(--texto);
   font-size: var(--cuerpo);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
@@ -36,15 +48,14 @@ ul[class] { padding: 0; list-style: none; }
 
 h1, h2, h3 {
   color: var(--tinta);
-  font-stretch: 112%;
-  font-weight: 680;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-family: var(--titulos);
+  font-weight: 700;
+  line-height: 1.1;
   text-wrap: balance;
 }
-h1 { font-size: var(--titular); line-height: 0.98; letter-spacing: -0.035em; }
-h2 { font-size: var(--grande); }
-h3 { font-size: var(--medio); letter-spacing: -0.012em; }
+h1 { font-size: var(--titular); font-stretch: 118%; line-height: 1.02; letter-spacing: -0.015em; }
+h2 { font-size: var(--grande); font-stretch: 118%; letter-spacing: -0.01em; }
+h3 { font-size: var(--medio); font-stretch: 112%; line-height: 1.15; }
 
 p { text-wrap: pretty; }
 
@@ -54,10 +65,16 @@ a { color: var(--tinta); }
 
 .hoja { padding: var(--aire) var(--margen); }
 .hoja > * { max-width: 76rem; margin-inline: auto; }
-.celeste { background: var(--celeste); }
-.rosado { background: var(--rosado); }
+.oliva { background: var(--oliva); }
+.gris { background: var(--gris); }
+
+/* Datos chicos: fechas, documentos, tecnologías. */
+.dato { font-family: var(--mono); font-size: var(--dato); line-height: 1.6; color: var(--apagado); }
+/* Frase grande que plantea el problema. */
+.entrada { font-family: var(--titulos); font-size: var(--entrada); font-weight: 550; line-height: 1.3; color: var(--tinta); text-wrap: balance; }
 
 .enlace {
+  font-family: var(--titulos);
   font-weight: 600;
   text-decoration: none;
   padding: 0.1em 0.3em;
@@ -66,6 +83,7 @@ a { color: var(--tinta); }
   color: var(--tinta-oscura);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  transition: background-color 0.18s var(--salida), color 0.18s var(--salida);
 }
 .enlace:hover { background: var(--tinta); color: #fff; }
 
@@ -73,16 +91,19 @@ a { color: var(--tinta); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6rem;
   min-height: 3.25rem;
-  padding: 0.6rem 1.5rem;
+  padding: 0.6rem 1.6rem;
   border: 2px solid var(--tinta);
   border-radius: 4px;
   background: transparent;
   color: var(--tinta);
-  font: inherit;
+  font-family: var(--titulos);
+  font-size: 1.0625rem;
   font-weight: 650;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.18s var(--salida), color 0.18s var(--salida);
 }
 .boton:hover:not(:disabled) { background: var(--destacador); color: var(--tinta-oscura); }
 .boton.lleno { background: var(--tinta); color: #fff; }

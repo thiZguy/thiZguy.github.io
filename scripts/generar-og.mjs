@@ -18,13 +18,13 @@ for (const idioma of ['es', 'en']) {
   await pagina.setContent(`<!doctype html><html lang="${idioma}"><style>
     @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${letra}) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; }
     * { margin: 0; box-sizing: border-box; }
-    body { width: 1200px; height: 630px; background: #fad0df; font-family: Archivo; color: #1c2b8f; overflow: hidden; }
-    div { position: absolute; border: 3px solid #1c2b8f; }
+    body { width: 1200px; height: 630px; background: #d5dadf; font-family: Archivo; color: #14213d; overflow: hidden; }
+    div { position: absolute; border: 3px solid #14213d; }
     .copia { inset: 72px 40px 40px 88px; background: #fff; }
-    .hoja { inset: 40px 72px 72px 56px; background: #c8dcf5; padding: 52px 60px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hoja { inset: 40px 72px 72px 56px; background: #d6d9b8; padding: 52px 60px; display: flex; flex-direction: column; justify-content: space-between; }
     .nombre { font-size: 38px; font-weight: 680; font-stretch: 112%; }
     h1 { font-size: 86px; line-height: 1; font-weight: 720; font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; }
-    .bajada { font-size: 36px; color: #131c5c; }
+    .bajada { font-size: 36px; color: #0c1528; }
   </style><div class="copia"></div><div class="hoja"><p class="nombre">Santiago Montero</p><h1>${t.titular}</h1><p class="bajada">${t.bajada}</p></div></html>`);
   await pagina.evaluate(() => document.fonts.ready);
   await pagina.screenshot({ path: new URL(`../public/og-${idioma}.png`, import.meta.url).pathname.replace(/^\/(\w:)/, '$1') });

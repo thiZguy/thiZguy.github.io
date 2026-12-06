@@ -1,5 +1,8 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { textos, type Idioma } from '../i18n/ui';
 import { ruta, rutaInicio } from '../lib/rutas';
@@ -10,12 +13,13 @@ interface Props {
   descripcion: string;
   /** La misma página en cada idioma. */
   versiones: Record<Idioma, string>;
-  fondo?: 'celeste' | 'rosado';
+  fondo?: 'oliva' | 'gris';
 }
 
-const { idioma, titulo, descripcion, versiones, fondo = 'celeste' } = Astro.props;
+const { idioma, titulo, descripcion, versiones, fondo = 'oliva' } = Astro.props;
 const t = textos(idioma);
 const absoluta = (camino: string) => new URL(camino, Astro.site).href;
+const inicio = rutaInicio(idioma);
 ---
 
 <!doctype html>
@@ -25,7 +29,7 @@ const absoluta = (camino: string) => new URL(camino, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content={fondo === 'celeste' ? '#c8dcf5' : '#fad0df'} />
+    <meta name="theme-color" content={fondo === 'oliva' ? '#d6d9b8' : '#d5dadf'} />
     <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
     <link rel="canonical" href={absoluta(versiones[idioma])} />
     <link rel="alternate" hreflang="es" href={absoluta(versiones.es)} />
@@ -45,35 +49,43 @@ const absoluta = (camino: string) => new URL(camino, Astro.site).href;
   <body>
     <a class="saltar" href="#contenido">{t.saltar}</a>
     <header class={fondo}>
-      <a class="nombre" href={rutaInicio(idioma)}>Santiago Montero</a>
-      <nav aria-label={t.idiomas}>
-        <a href={versiones.es} lang="es" hreflang="es" aria-label="Español" aria-current={idioma === 'es' ? 'true' : undefined}>ES</a>
-        <a href={versiones.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
-      </nav>
+      <div>
+        <a class="nombre" href={inicio}>Santiago Montero</a>
+        <nav aria-label={t.principal}>
+          <a class="seccion" href={`${inicio}#proyectos`}>{t.proyectos}</a>
+          <a class="seccion" href="#contacto">{t.contacto}</a>
+          <span class="raya" aria-hidden="true"></span>
+          <div class="idiomas" role="group" aria-label={t.idiomas}>
+            <a href={versiones.es} lang="es" hreflang="es" aria-label="Español" aria-current={idioma === 'es' ? 'true' : undefined}>ES</a>
+            <a href={versiones.en} lang="en" hreflang="en" aria-label="English" aria-current={idioma === 'en' ? 'true' : undefined}>EN</a>
+          </div>
+        </nav>
+      </div>
     </header>
     <main id="contenido"><slot /></main>
   </body>
 </html>
 
 <style>
-  header {
+  header { padding-inline: var(--margen); font-family: var(--titulos); }
+  header > div {
+    max-width: 76rem;
+    margin-inline: auto;
+    min-height: 5rem;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem max(var(--margen), (100% - 76rem) / 2);
+    gap: 0.5rem 1.5rem;
   }
-  .nombre { font-weight: 680; font-stretch: 112%; text-decoration: none; padding-block: 0.5rem; }
-  nav { display: flex; gap: 0.25rem; }
-  nav a {
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    display: grid;
-    place-items: center;
-    font-size: var(--chico);
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 4px;
-  }
-  nav a:hover { background: var(--destacador); }
-  nav a[aria-current] { background: var(--tinta); color: #fff; }
+  .nombre { font-size: 1.125rem; font-weight: 700; font-stretch: 118%; text-decoration: none; padding-block: 0.6rem; }
+  nav { display: flex; align-items: center; gap: 0.25rem; font-size: 1rem; font-weight: 600; }
+  nav a { min-height: 2.75rem; display: grid; place-items: center; text-decoration: none; transition: background-color 0.18s var(--salida); }
+  .seccion { padding-inline: 0.75rem; }
+  .raya { width: 1.5px; height: 1.25rem; margin-inline: 0.5rem; background: var(--tinta); }
+  .idiomas { display: flex; gap: 2px; }
+  .idiomas a { min-width: 2.75rem; font-family: var(--mono); font-size: var(--chico); font-weight: 500; }
+  nav a:hover { background: var(--destacador); color: var(--tinta-oscura); }
+  .idiomas a[aria-current] { background: var(--tinta); color: #fff; }
+  @media (max-width: 30rem) { .seccion, .raya { display: none; } }
 </style>

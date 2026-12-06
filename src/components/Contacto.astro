@@ -1,6 +1,7 @@
 ---
 import { contacto, textos, type Idioma } from '../i18n/ui';
 const t = textos((Astro.props as { idioma: Idioma }).idioma);
+const sitio = Astro.site ? new URL(Astro.site).host : '';
 ---
 
 <section class="hoja contacto" id="contacto">
@@ -12,28 +13,32 @@ const t = textos((Astro.props as { idioma: Idioma }).idioma);
       <li><a href={contacto.linkedin}>LinkedIn</a></li>
       <li><a href={contacto.github}>GitHub</a></li>
     </ul>
+    <p class="pie">Santiago Montero F.{sitio && ` · ${sitio}`}</p>
   </div>
 </section>
 
 <style>
-  .contacto { background: var(--tinta); color: #fff; }
+  .contacto { background: var(--tinta); color: #fff; padding-bottom: 2.5rem; }
   h2, a { color: #fff; }
   p { margin-top: 0.75rem; }
+  a { transition: background-color 0.18s var(--salida), color 0.18s var(--salida); }
   .correo {
     display: inline-block;
     margin-top: 2rem;
-    padding: 0.15em 0.3em;
+    padding: 0.1em 0.3em;
     margin-left: -0.3em;
     /* 29 caracteres: tiene que caber en 320 px. */
-    font-size: clamp(1.02rem, 4.7vw, 2.8rem);
+    font-family: var(--titulos);
+    font-size: clamp(1.02rem, 4.7vw, 2.75rem);
     font-weight: 650;
     font-stretch: 105%;
-    letter-spacing: -0.02em;
-    text-decoration-thickness: 0.08em;
+    text-decoration-thickness: 0.07em;
     text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
   }
-  .redes { display: flex; gap: 2rem; margin-top: 1.5rem; }
-  .redes a { display: inline-block; padding-block: 0.6rem; text-underline-offset: 0.2em; }
+  .redes { display: flex; gap: 2rem; margin-top: 1.5rem; font-family: var(--titulos); font-weight: 600; }
+  .redes a { display: inline-block; padding: 0.6rem 0.3em; margin-left: -0.3em; text-underline-offset: 0.2em; }
   a:hover { background: var(--destacador); color: var(--tinta-oscura); }
   a:focus-visible { outline-color: #fff; }
+  .pie { margin-top: clamp(3.5rem, 6vw, 5rem); padding-top: 1.25rem; border-top: 1px solid var(--linea-oscura); font-family: var(--mono); font-size: var(--dato); }
 </style>

@@ -18,10 +18,11 @@
 .as-preguntas button[aria-pressed='true'] { background: var(--tinta); color: #fff; }
 
 .as-respuesta, .as-fuente { scroll-margin: 1rem; }
-.as-respuesta { display: grid; gap: 0.9rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--celeste); }
+.as-respuesta { display: grid; gap: 0.9rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--oliva); }
 .as-respuesta > p:not(.as-ayuda) { font-size: 1.1em; line-height: 1.75; }
 
 .as-cita {
+  font-family: var(--titulos) !important;
   margin: 0 0 0 0.15em;
   padding: 0.1em 0.45em;
   border: 0;
